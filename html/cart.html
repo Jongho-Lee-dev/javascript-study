@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+  <title>Document</title>
+</head>
+
+<body>
+  <script src="https://code.jquery.com/jquery-4.0.0.min.js"
+    integrity="sha256-OaVG6prZf4v69dPg6PhVattBXkcOWQB62pdZ3ORyrao=" crossorigin="anonymous"></script>
+
+
+  <div class="container">
+    <div class="row">
+
+    </div>
+  </div>
+
+  <script>
+    var cart = localStorage.getItem('cart')
+    var cartList = JSON.parse(cart)
+    cartList.forEach((a) => {
+      var 템플릿 = `
+        <div class="col-sm-4">
+          <img src="https://placehold.co/600" class="w-100">
+          <h5>${a}</h5>
+      `;
+
+      $('.row').append(템플릿)
+    })
+
+  </script>
+
+</body>
+
+</html>

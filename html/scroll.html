@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<style>
+  .card-background {
+    height: 3000px;
+    margin-top: 800px;
+    margin-bottom: 1600px;
+  }
+
+  .card-box img {
+    display: block;
+    margin: auto;
+    max-width: 80%;
+  }
+
+  .card-box {
+    position: sticky;
+    top: 200px;
+    margin-top: 200px;
+  }
+</style>
+
+<body>
+  <script src="https://code.jquery.com/jquery-4.0.0.min.js"
+    integrity="sha256-OaVG6prZf4v69dPg6PhVattBXkcOWQB62pdZ3ORyrao=" crossorigin="anonymous"></script>
+
+  <div class="card-background">
+    <div class="card-box">
+      <img src="../image/card1-1.png">
+    </div>
+    <div class="card-box">
+      <img src="../image/card2-1.png">
+    </div>
+    <div class="card-box">
+      <img src="../image/card3-1.png">
+    </div>
+  </div>
+  <script>
+    $(window).scroll(function () {
+      var 높이 = $(window).scrollTop()
+      console.log(높이);
+
+      var y = (-1 / 500) * 높이 + 115 / 50;
+      $('.card-box').eq(0).css('opacity', y);
+
+      var z = (-1 / 5000) * 높이 + 565 / 500;
+      $('.card-box').eq(0).css('transform', `scale( ${z} )`);
+
+
+    })
+  </script>
+
+</body>
+
+</html>

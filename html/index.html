@@ -1,0 +1,328 @@
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bootstrap demo</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <link href="../css/main.css" rel="stylesheet">
+</head>
+
+<body>
+
+  <script src="https://code.jquery.com/jquery-4.0.0.min.js"
+    integrity="sha256-OaVG6prZf4v69dPg6PhVattBXkcOWQB62pdZ3ORyrao=" crossorigin="anonymous"></script>
+
+  <div class="black-bg">
+    <div class="white-bg">
+      <h4>로그인하세요</h4>
+      <form action="success.html">
+        <div class="my-3">
+          <input id="email" type="text" class="form-control">
+        </div>
+        <div class="my-3">
+          <input id="password" type="password" class="form-control">
+        </div>
+        <button id="valueCheck" type="submit" class="btn btn-primary">전송</button>
+        <button type="button" class="btn btn-danger" id="close">닫기</button>
+      </form>
+    </div>
+  </div>
+
+  <script> //이벤트 객체
+    $('.black-bg').on('click', function (e) {
+
+      // e.target 유저가 실제로 누른 곳
+      // e.currentTarget 이벤트리스너 달린 곳
+      // e.preventDefault(); 이벤트 기본동작 막아줌
+      // e.stopPropagation(); 내 상위요소로 이벤트 버블링 막아줌
+
+      if ($(e.target).target == $('.black-bg')) {
+        $('.black-bg').removeClass('show-modal')
+      }
+    })
+  </script>
+
+  <script> //alert 
+    $('form').on('submit', function () {
+      var email = $('#email').val();
+      var password = $('#password').val();
+
+      if (!email) {
+        alert('아이디를 입력하세요')
+      }
+      if (!/\S+@\S+.\S+/.test(email)) {
+        alert('이메일 형식이 아님');
+      }
+      if (!password) {
+        alert('비밀번호를 입력하세요')
+      }
+      if (!/[A-Z]/.test(password)) {
+        alert('비밀번호에 적어도 대문자 1개가 포함되어야 합니다');
+      }
+    })
+
+    $('#email').on('change', function () {
+      console.log('안녕')
+    })
+
+    $('form').on('submit', function (e) {
+      let email = $('#email').val();
+      let password = $('#password').val();
+
+      if (!email || !password) {
+        e.preventDefault();
+        alert("input에 값이 없습니다.");
+        return;
+      }
+
+      if (password.length < 6) {
+        e.preventDefault();
+        alert("비밀번호 글자수는 6자 이상이어야 합니다.");
+        return;
+      }
+    });
+  </script>
+
+  <nav class="navbar navbar-light bg-light">
+    <div class="container-fluid">
+      <span class="navbar-brand">Navbar</span>
+      <span class="badge bg-dark">Dark 🔄</span>
+      <button class="navbar-toggler" type="button">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+    </div>
+  </nav>
+
+  <script> //윈도우 스크롤
+    // window.addEventListener('scroll',function(){
+    //   console.log(window.scrollY);
+    //   window.scrollTo(0,100);
+    //   window.scrollBy(0,100);
+    // });
+    var scrollY
+    $(window).on('scroll', function () {
+      scrollY = ($(window).scrollTop());
+
+      console.log(scrollY);
+      if (scrollY >= 100) {
+        $('.navbar-brand').css('font-size', '20px');
+      }
+      else {
+        $('.navbar-brand').css('font-size', '30px');
+      }
+
+    });
+
+
+  </script>
+
+  <script>  //다크모드
+    var darkMode = 0;
+
+    $('.badge').on('click', function () {
+      darkMode++;
+      if (darkMode % 2 == 0) {
+        $('.badge').html('Dark 🔄');
+      }
+      else {
+        $('.badge').html('Light 🔄');
+      }
+    })
+  </script>
+
+  <ul class="list-group">
+    <li class="list-group-item">An item</li>
+    <li class="list-group-item">A second item</li>
+    <li class="list-group-item">A third item</li>
+    <li class="list-group-item">A fourth item</li>
+    <li class="list-group-item">And a fifth one</li>
+  </ul>
+
+  <div class="main-bg">
+    <h4>Shirts on Sale</h4>
+    <button id="login" class="btn btn-danger">로그인</button>
+  </div>
+
+
+
+  <div class="lorem" style="width: 200px; height: 100px; overflow-y: scroll">
+    Lorem ipsum dolor sit amet, consectetur adipisicing elit. Quae voluptas voluptatum minus praesentium fugit debitis
+    at, laborum ipsa itaque placeat sit, excepturi eius. Nostrum perspiciatis, eligendi quae consectetur praesentium
+    exercitationem.
+  </div>
+
+  <script>  //태그 스크롤
+    $('.lorem').on('scroll', function () {
+      var top = document.querySelector('.lorem').scrollTop;
+      var height = document.querySelector('.lorem').scrollHeight;
+      var divHeight = document.querySelector('.lorem').clientHeight;
+      if (top + divHeight >= height) {
+        alert("읽기 완료")
+      }
+    })
+
+
+    //scroll 이벤트리스너는 안의 코드가 1초에 60번 이상 실행되기 때문에 PC에 부담됨
+    //때문에  .lorem이러한 id나 clss가 아닌 html 기준으로 구면 부담이 덜된다.
+    // document.querySelector('html').scrollHeight //현재 페이지가 전부 로드가 되어야 잘 측정됨
+    // document.querySelector('html').clientHeight
+    // window.scrollY
+
+  </script>
+
+  <div style="height:1000px"></div>
+
+  <div class="alert alert-danger">
+    <span id="countTimer">5</span>초 이내 구매시 사은품 증정!
+  </div>
+
+  <div style="overflow: hidden">
+    <div class="slide-container">
+      <div class="slide-box">
+        <img src="../image/car1-1.png" draggable="false">../image
+      </div>
+      <div class="slide-box">
+        <img src="../image/car2-1.png" draggable="false">
+      </div>
+      <div class="slide-box">
+        <img src="../image/car3-1.png" draggable="false">
+      </div>
+    </div>
+  </div>
+
+  <script> //마우스 슬라이드
+
+    var 시작좌표
+    var 눌렀나
+    var 슬라이드 = 1
+
+    function 슬라이드이벤트() {
+
+      $('.slide-box').eq(슬라이드 - 1).on('mousedown', function (e) {
+        시작좌표 = e.clientX
+        눌렀나 = true;
+      })
+
+      $('.slide-box').eq(슬라이드 - 1).on('mousemove', function (e) {
+        if (눌렀나) {
+          if (슬라이드 === 1 && e.clientX - 시작좌표 < 0) {
+            return
+          }
+          if (슬라이드 === 3 && e.clientX - 시작좌표 > 0) {
+            return
+          }
+          $('.slide-container').css('transform', `translateX(calc(${(슬라이드 - 1) * -100}vw + ${e.clientX - 시작좌표}px))`)
+        }
+      })
+
+      $('.slide-box').eq(슬라이드 - 1).on('mouseup', function (e) {
+        눌렀나 = false
+
+        if (e.clientX - 시작좌표 <= -100) {
+
+          슬라이드 += 1
+          $('.slide-container').css('transform', `translateX(${(슬라이드 - 1) * -100}vw)`)
+
+          슬라이드이벤트() //슬라이드이벤트 함수를 다시 실행하여 .eq 값에 맞게 이벤트를 새로 조정
+        }
+
+        if (e.clientX - 시작좌표 > -100) {
+          $('.slide-container').css('transform', `translateX(${(슬라이드 - 1) * -100}vw)`)
+        }
+      })
+    }
+
+    슬라이드이벤트()
+
+  </script>
+
+
+  <script> //터치 슬라이드
+    $('.slide-box').eq(0).on('touchstart', function (e) {
+      시작좌표 = e.touches[0].clientX
+      눌렀나 = true;
+    })
+    $('.slide-box').eq(0).on('touchmove', function (e) {
+      if (눌렀나) {
+        $('.slide-container').css('transform', `translateX(${e.touches[0].clientX - 시작좌표}px)`)
+
+      }
+    })
+    $('.slide-box').eq(0).on('touchend', function (e) {
+      눌렀나 = false
+      if (e.changedTouches[0].clientX - 시작좌표 <= -100) {
+        $('.slide-container').css('transform', `translateX(${슬라이드 *
+          -100}vw)`)
+      } if (e.changedTouches[0].clientX - 시작좌표 >= -100) {
+        $('.slide-container').css('transform', `translateX(${슬라이드 - 1}vw)`)
+      }
+    })
+  </script>
+
+
+  <button onclick="slideImg('.slide-container', 0)">1</button>
+  <button onclick="slideImg('.slide-container', 1)">2</button>
+  <button onclick="slideImg('.slide-container', 2)">3</button>
+  <button onclick="slideImg('.slide-container', 3)">다음</button>
+  <button onclick="slideImg('.slide-container', 4)">이전</button>
+
+
+
+  <script>  //이미지 슬라이드
+    var slideX = 1;
+
+    function slideImg(slide, number) {
+
+      if (number == 3) {
+        slideX++;
+        if (slideX > 2) {
+          slideX = 0;
+        }
+      }
+      else if (number == 4) {
+        slideX--;
+        if (slideX < 0) {
+          slideX = 2;
+        }
+      }
+      else {
+        slideX = number;
+      }
+      $(slide).css('transform', `translateX(-${(slideX) * 100}vw)`);
+    }
+  </script>
+
+  <script> //타이머
+    var countTimer = 5;
+
+    var timer = setInterval(function () {
+      $('#countTimer').html(countTimer)
+      countTimer--;
+      if (countTimer < 0) {
+        $('.alert').hide();
+        clearInterval(timer);
+      }
+    }, 1000)
+  </script>
+
+  <script>  //모달창 
+    $('#login').on('click', function () {
+      $('.black-bg').addClass('show-modal');
+    })
+    $('#close').on('click', function () {
+      $('.black-bg').removeClass('show-modal');
+    })
+
+    document.querySelector('.navbar-toggler').addEventListener('click', function () {
+      document.querySelectorAll('.list-group')[0].classList.toggle('show');
+    })
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+    crossorigin="anonymous"></script>
+</body>
+
+</html>

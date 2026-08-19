@@ -1,0 +1,159 @@
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bootstrap demo</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <link href="../css/main.css" rel="stylesheet">
+</head>
+
+<body>
+  <script src="https://code.jquery.com/jquery-4.0.0.min.js"
+    integrity="sha256-OaVG6prZf4v69dPg6PhVattBXkcOWQB62pdZ3ORyrao=" crossorigin="anonymous"></script>
+
+
+  <div class="container">
+    <div class="row">
+
+    </div>
+  </div>
+
+  <div class="container">
+    <button class="btn btn-danger" id="more">더보기</button>
+  </div>
+
+  <div class="container my-3">
+    <button class="btn btn-danger" id="price">가격 정렬</button>
+  </div>
+  <div class="container my-3">
+    <button class="btn btn-danger" id="name">상품명으로 정렬</button>
+  </div>
+  <div class="container my-3">
+    <button class="btn btn-danger" id="under60000">6만원이하 상품만 보기</button>
+  </div>
+  <script>
+    var products = [
+      { id: 0, price: 70000, title: 'Blossom Dress' },
+      { id: 1, price: 50000, title: 'Springfield Shirt' },
+      { id: 2, price: 60000, title: 'Black Monastery' }
+    ];
+
+    $('#price').on('click', function () {
+      products.sort(function (a, b) {
+        return a.price - b.price;
+      })
+      $('.row').html('');
+      fun(products);
+    })
+
+    $('#name').on('click', function () {
+      products.sort(function (a, b) {
+        return a.title > b.title
+      })
+      $('.row').html('');
+      fun(products);
+    })
+
+    $('#under60000').on('click', function () {
+      var filterProducts = products.filter(function (a) {
+        return a.price < 60000
+      })
+      $('.row').html('');
+      fun(filterProducts);
+    })
+
+    var 어레이 = [7, 3, 5, 2, 40]
+    var 새어레이 = 어레이.filter(function (a) {
+      return a < 4
+    });
+    console.log(새어레이)
+    var 새어레이 = 어레이.map(function (a) {
+      return a * 4
+    });
+    console.log(새어레이)
+    // var 어레이2 = ['a', 'b', 'c']
+    // 어레이2.sort();
+    // 어레이2.sort(function (a, b) {
+    //   return a < b
+    // });
+    // 어레이.sort(function (a, b) {
+    //   return a - b;
+    // })
+    // console.log(어레이);
+
+    $('.buy').on('click', function () {
+      var title = $(this).data('title');
+
+      var cart = localStorage.getItem('cart');
+
+      if (cart == null) {
+        cart = [];
+      } else {
+        try {
+          cart = JSON.parse(cart);
+        } catch (e) {
+          cart = [];
+        }
+      }
+
+      var 상품 = cart.find(function (a) {
+        return a.title == title;
+      });
+
+      if (상품 == null) {
+        cart.push({
+          title: title,
+          quantity: 1
+        });
+      } else {
+        상품.quantity++;
+      }
+
+      localStorage.setItem('cart', JSON.stringify(cart));
+    });
+
+
+
+    function getProducts(url) {
+      fetch(url)
+        .then(res => res.json())
+        .then(function (data) {
+          fun(data);
+        })
+        .catch(function (error) {
+          console.log(error);
+        });
+    }
+
+    fun(products);
+
+    var count = 0;
+
+    $('#more').on('click', function () {
+      count++;
+
+      if (count == 1) {
+        getProducts('https://codingapple1.github.io/js/more1.json');
+      }
+      else if (count == 2) {
+        getProducts('https://codingapple1.github.io/js/more2.json');
+
+        $('#more').css('display', 'none');
+      }
+    });
+  </script>
+
+  <script>
+
+
+
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+    crossorigin="anonymous"></script>
+</body>
+
+</html>
